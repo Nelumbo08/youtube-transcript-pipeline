@@ -1,0 +1,165 @@
+advanced:
+  ai_qc:
+    content_summarization: true
+    enabled: false
+    model: gpt-3.5-turbo
+    provider: openai
+    quality_scoring: true
+  analytics:
+    content_type_analysis: true
+    export_reports: true
+    quality_metrics: true
+    track_processing_time: true
+  integrations:
+    content_cms: false
+    production_pipeline: false
+    review_system: false
+channel_owners:
+  draft_review_channel:
+    channel_id: UCzzzzzzzzzzzzzzzzzzzzz
+    channel_name: Draft Review Channel
+    content_types:
+    - private
+    - draft
+    credentials_file: credentials/draft_review_credentials.json
+    output_dir: private_transcripts/draft_review
+    owner_email: creator3@example.com
+    owner_name: Content Creator 3
+    processing_priority: 3
+    token_file: tokens/draft_review_token.json
+  kuma_eng:
+    authenticated: false
+    channel_id: UCWpjCzq53RErtjYgntThu9g
+    channel_name: Smita Agrawal
+    content_types:
+    - private
+    - unlisted
+    credentials_file: /home/padmanabha/youtube_playlist_fetcher/credentials_kuma_eng.json
+    last_authenticated: null
+    output_dir: private_transcripts/kuma_eng
+    owner_email: engineering@kuma.com
+    owner_name: Kuma Engineering Team
+    token_file: tokens/kuma_eng_token.json
+    video_count: 0
+  kuma_english:
+    authenticated: true
+    channel_id: UCfl5FB9RPyr3BOHiR1I9enA
+    channel_name: Kuma - Turkish Series in English
+    content_types:
+    - private
+    - unlisted
+    credentials_file: /home/padmanabha/youtube_playlist_fetcher/credentials_kuma_eng.json
+    last_authenticated: '2025-09-16T12:57:42.196637'
+    output_dir: private_transcripts/kuma_english
+    owner_email: kumainenglish@gmail.com
+    owner_name: Kuma English
+    token_file: tokens/kuma_english_token.json
+    video_count: 264
+  main_production_channel:
+    channel_id: UCxxxxxxxxxxxxxxxxxxxxx
+    channel_name: Main Production Channel
+    content_types:
+    - private
+    - unlisted
+    - draft
+    credentials_file: credentials/main_production_credentials.json
+    output_dir: private_transcripts/main_production
+    owner_email: owner1@example.com
+    owner_name: Channel Owner 1
+    processing_priority: 1
+    token_file: tokens/main_production_token.json
+  my_channel:
+    authenticated: true
+    channel_id: UCWpjCzq53RErtjYgntThu9g
+    channel_name: Smita Agrawal
+    content_types:
+    - private
+    credentials_file: /home/padmanabha/youtube_playlist_fetcher/credentials.json
+    last_authenticated: '2025-09-12T18:15:07.633071'
+    output_dir: private_transcripts/my_channel
+    owner_email: smita@goquestmedia.com
+    owner_name: Smita Agrawal
+    token_file: tokens/my_channel_token.json
+    video_count: 0
+  secondary_channel:
+    channel_id: UCyyyyyyyyyyyyyyyyyyyyyy
+    channel_name: Secondary Content Channel
+    content_types:
+    - private
+    - unlisted
+    credentials_file: credentials/secondary_credentials.json
+    output_dir: private_transcripts/secondary
+    owner_email: owner2@example.com
+    owner_name: Channel Owner 2
+    processing_priority: 2
+    token_file: tokens/secondary_token.json
+draft_video_settings:
+  detection_methods:
+  - unlisted_recent
+  - unlisted_no_playlist
+  - scheduled_content
+  processing:
+    auto_publish_detection: true
+    draft_review_period: 7
+    treat_unlisted_as_draft: true
+notifications:
+  email:
+    enabled: false
+    recipients: []
+    smtp_server: ''
+  slack:
+    channel: '#content-production'
+    enabled: false
+    webhook_url: ''
+  webhook:
+    enabled: false
+    events:
+    - processing_complete
+    - errors
+    - qc_alerts
+    url: ''
+output_settings:
+  include_metadata: true
+  low_quality_list: qc_review_needed.txt
+  metadata_format: json
+  naming_convention: '{channel_name}_{video_id}_{privacy}_{timestamp}'
+  processing_log: private_video_processing.log
+  qc_reports: true
+  structure:
+    by_channel: true
+    by_date: true
+    by_privacy_status: true
+  transcript_formats:
+  - txt
+  - srt
+  - vtt
+private_video_settings:
+  filters:
+    exclude_shorts: true
+    has_captions: true
+    max_age_days: 30
+    min_duration: 60
+    privacy_status:
+    - private
+    - unlisted
+  transcript_qc:
+    auto_corrections: true
+    enabled: true
+    flag_low_quality: true
+    min_confidence: 0.7
+    review_threshold: 0.8
+  workflow:
+    batch_size: 10
+    concurrent_channels: 2
+    notification_webhook: ''
+    retry_failed: true
+security:
+  access_audit_log: true
+  auto_delete_expired: true
+  data_retention_days: 365
+  encrypt_tokens: false
+  gdpr_compliance: true
+  rate_limits:
+    daily_quota_limit: 8000
+    requests_per_minute: 100
+  token_rotation_days: 90

@@ -1,0 +1,46 @@
+# YouTube Transcript Fetcher Configuration
+
+# OAuth2 Settings
+oauth:
+  scopes:
+    - https://www.googleapis.com/auth/youtube.readonly
+    - https://www.googleapis.com/auth/youtube.force-ssl
+  token_file: token.json
+  redirect_uri: http://localhost:8080
+
+# Video Filtering
+video_filters:
+  privacy_status:
+    - private
+    - unlisted
+  fetch_public: false
+  max_videos_per_run: 100
+
+# Caption Settings
+captions:
+  preferred_languages:
+    - en
+    - en-US
+  formats:
+    - srt
+    - vtt
+    - txt
+  download_auto_generated: true
+  
+# Storage Settings
+storage:
+  organize_by: channel  # Options: channel, date, playlist
+  filename_format: "{video_id}_{title}_{language}.{format}"
+  max_title_length: 50
+  
+# Retry Settings
+retry:
+  max_attempts: 3
+  delay_seconds: 5
+  exponential_backoff: true
+
+# Logging
+logging:
+  level: INFO
+  file: logs/transcript_fetcher.log
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

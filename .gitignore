@@ -1,0 +1,401 @@
+# YouTube Transcript Pipeline - Git Ignore File
+
+# ==========================================
+# SECURITY & CREDENTIALS - NEVER COMMIT
+# ==========================================
+
+# OAuth2 Credentials (CRITICAL - NEVER COMMIT)
+credentials*.json
+*_credentials.json
+client_secret*.json
+oauth_*.json
+credentialkuma2.json
+credentials_kuma_eng.json
+
+# Authentication Tokens (CRITICAL - NEVER COMMIT)
+token*.json
+*_token.json
+tokens/
+*.pickle
+
+# Environment Variables with Secrets
+.env
+.env.local
+.env.production
+.env.staging
+
+# API Keys and Secrets
+*.key
+*.pem
+*.p12
+secrets/
+keys/
+
+# ==========================================
+# OUTPUT DATA & GENERATED FILES
+# ==========================================
+
+# Transcript Output Directories
+private_transcripts/
+transcripts/
+output/
+downloads/
+extracts/
+
+# Generated CSV and Data Files
+*.csv
+kuma_episodes_transcripts*.csv
+processing_report*.json
+qc_review_needed.txt
+qc_reports/
+
+# Generated Reports
+reports/
+analytics/
+*_report.json
+*_summary.csv
+
+# ==========================================
+# ARCHIVED & REDUNDANT FILES
+# ==========================================
+
+# Archive Directory (moved files)
+_archive/
+
+# Redundant Scripts (archived)
+extract_demo.py
+debug_*.py
+test_*.py
+*_backup.py
+*_old.py
+*_deprecated.py
+youtube_transcript_fetcher.py
+demo_*.py
+sample_*.py
+
+# Legacy Directories (archived)
+youtube_automation/
+playlist_data/
+data/
+legacy/
+
+# Old Configuration Files
+config_old.yaml
+*.yaml.bak
+*.json.bak
+
+# ==========================================
+# PYTHON & VIRTUAL ENVIRONMENT
+# ==========================================
+
+# Virtual Environment
+youtube/
+venv/
+env/
+ENV/
+.venv/
+.ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# ==========================================
+# DEVELOPMENT & IDE FILES
+# ==========================================
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# ==========================================
+# LOGS & TEMPORARY FILES
+# ==========================================
+
+# Log Files
+logs/
+*.log
+*.log.*
+log_*
+error.log
+debug.log
+transcript_fetcher.log
+multi_channel_processing.log
+private_video_processing.log
+
+# Temporary Files
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+
+# Cache Directories
+cache/
+.cache/
+*.cache
+
+# ==========================================
+# SYSTEM & OS FILES
+# ==========================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ==========================================
+# BACKUP & VERSION CONTROL
+# ==========================================
+
+# Backup Files
+*.bak
+*.backup
+backup_*
+*_backup
+*.orig
+
+# Version Control
+.svn/
+.hg/
+.bzr/
+
+# ==========================================
+# MEDIA & LARGE FILES
+# ==========================================
+
+# Video Files (if any downloaded)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+*.webm
+
+# Audio Files
+*.mp3
+*.wav
+*.m4a
+*.aac
+
+# Large Data Files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# SPECIFIC PROJECT FILES TO IGNORE
+# ==========================================
+
+# Channel Data (contains sensitive info)
+managed_channels.txt
+channel_ids.csv
+private_video_ids.txt
+video_ids_*.txt
+private_video_candidates_kuma_english.json
+profiles/
+
+# Processing Status Files
+processing_status.json
+last_run.json
+quota_usage.json
+
+# User-Specific Configuration
+user_config.yaml
+local_settings.yaml
+personal_*.yaml
+
+# Test Data
+test_data/
+sample_data/
+mock_data/
+
+# ==========================================
+# DOCUMENTATION BUILD FILES
+# ==========================================
+
+# Sphinx documentation
+docs/_build/
+docs/build/
+
+# mkdocs documentation
+/site
+
+# ==========================================
+# PACKAGE MANAGERS
+# ==========================================
+
+# npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Poetry
+poetry.lock
+
+# Pipenv
+Pipfile.lock
+
+# ==========================================
+# DEPLOYMENT & DOCKER
+# ==========================================
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+.docker/
+
+# Kubernetes
+*.yaml
+k8s/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# ==========================================
+# MONITORING & ANALYTICS
+# ==========================================
+
+# Monitoring Data
+monitoring/
+metrics/
+*.metrics
+
+# Analytics Data
+analytics_data/
+usage_stats/
+
+# ==========================================
+# NOTES & TEMPORARY DOCUMENTATION
+# ==========================================
+
+# Personal Notes
+NOTES.md
+TODO.md
+SCRATCH.md
+notes.txt
+todo.txt
+
+# Temporary Documentation
+*_draft.md
+*_temp.md
+*_wip.md
+
+# ==========================================
+# SPECIAL CASES
+# ==========================================
+
+# Keep these files even if they match patterns above
+!requirements.txt
+!README.md
+!*.md
+!config.yaml
+!multi_channel_config.yaml  
+!multi_channel_owner_config.yaml
+!.env.example
+
+# ==========================================
+# END OF GITIGNORE
+# ==========================================
+
+# Note: This .gitignore excludes all sensitive credentials,
+# output data, archived files, and development artifacts
+# while preserving the core pipeline code and documentation.
